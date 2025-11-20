@@ -1,0 +1,88 @@
+<div class="page-container">
+  <header class="page-header">
+    <div>
+      <h1>Telemetry Monitoring</h1>
+      <p class="subtitle">Real-time energy and carbon data streams</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="openAddModal()">+ Add Record</button>
+      <button class="btn-primary" (click)="loadTelemetry()">🔄 Refresh</button>
+    </div>
+  </header>
+
+  <div class="loading" *ngIf="loading">Loading telemetry data...</div>
+
+  <div class="telemetry-table-container" *ngIf="!loading">
+      <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>Asset Name</th>
+              <th>Energy Usage</th>
+              <th>Carbon Intensity</th>
+              <th>Timestamp</th>
+              <th>Asset ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of telemetry">
+              <td class="asset-name">{{ record.assetName }}</td>
+              <td class="energy">{{ record.energyUsage | number:'1.1-1' }} kWh</td>
+              <td class="carbon">{{ record.carbonIntensity | number:'1.2-2' }} kgCO₂</td>
+              <td class="timestamp">{{ record.capturedAt | date:'short' }}</td>
+              <td class="asset-id">#{{ record.assetId }}</td>
+              <td>
+                <button class="btn-delete-small" (click)="deleteTelemetry(record.id!)" *ngIf="record.id">🗑️</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+  </div>
+
+  <div class="stats-cards" *ngIf="!loading && telemetry.length > 0">
+    <div class="stat-card">
+      <div class="stat-label">Total Records</div>
+      <div class="stat-value">{{ telemetry.length }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg Energy Usage</div>
+      <div class="stat-value">{{ getAvgEnergy() | number:'1.0-0' }} kWh</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg Carbon</div>
+      <div class="stat-value">{{ getAvgCarbon() | number:'1.2-2' }} kgCO₂</div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Telemetry Modal -->
+<div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Add Telemetry Record</h2>
+      <button class="btn-close" (click)="closeAddModal()">×</button>
+    </div>
+    <form #telemetryForm="ngForm" (ngSubmit)="createTelemetry({assetId: selectedAssetId, energyUsage: energyUsage, carbonIntensity: carbonIntensity})">
+      <div class="form-group">
+        <label for="asset">Select Asset</label>
+        <select id="asset" [(ngModel)]="selectedAssetId" name="assetId" required>
+          <option value="">-- Choose Asset --</option>
+          <option *ngFor="let asset of assets" [value]="asset.id">{{ asset.name }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="energyUsage">Energy Usage (kWh)</label>
+        <input id="energyUsage" type="number" [(ngModel)]="energyUsage" name="energyUsage" required min="0" step="0.1" />
+      </div>
+      <div class="form-group">
+        <label for="carbonIntensity">Carbon Intensity (kgCO₂)</label>
+        <input id="carbonIntensity" type="number" [(ngModel)]="carbonIntensity" name="carbonIntensity" required min="0" step="0.01" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="closeAddModal()">Cancel</button>
+        <button type="submit" class="btn-save" [disabled]="!telemetryForm.valid">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+

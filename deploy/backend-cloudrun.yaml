@@ -1,0 +1,30 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: sustainability-intel-backend
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+    spec:
+      containers:
+        - image: gcr.io/${PROJECT_ID}/sustainability-intel-backend:latest
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: cloud
+            - name: CLOUD_SQL_CONNECTION_NAME
+              value: projects/${PROJECT_ID}/instances/${CLOUD_SQL_INSTANCE}
+            - name: CLOUD_SQL_DATABASE_NAME
+              value: sustainability_db
+            - name: CLOUD_SQL_USERNAME
+              value: postgres
+            - name: CLOUD_SQL_PASSWORD
+              value: $(CLOUD_SQL_PASSWORD)
+            - name: GCP_PROJECT_ID
+              value: ${PROJECT_ID}
+            - name: GCP_PUBSUB_ENABLED
+              value: "true"
+            - name: GCP_PUBSUB_PROJECT_ID
+              value: ${PROJECT_ID}
+      serviceAccountName: sustainability-intel-sa

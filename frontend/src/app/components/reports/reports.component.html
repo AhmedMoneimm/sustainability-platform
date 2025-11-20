@@ -1,0 +1,63 @@
+<div class="page-container">
+  <header class="page-header">
+    <div>
+      <h1>Analytics & Reports</h1>
+      <p class="subtitle">Comprehensive sustainability metrics and insights</p>
+    </div>
+    <button class="btn-primary" (click)="exportReport()">📥 Export Report</button>
+  </header>
+
+  <div class="loading" *ngIf="loading">Loading reports...</div>
+
+  <div class="reports-grid" *ngIf="!loading && summary">
+    <div class="report-card">
+      <div class="report-icon">📊</div>
+      <h3>Energy Overview</h3>
+      <div class="report-stats">
+        <div class="stat">
+          <span class="label">Total Assets</span>
+          <span class="value">{{ summary.assetCount }}</span>
+        </div>
+        <div class="stat">
+          <span class="label">Avg Energy</span>
+          <span class="value">{{ summary.avgEnergyUsage | number:'1.0-0' }} kWh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="report-icon">🌱</div>
+      <h3>Carbon Footprint</h3>
+      <div class="report-stats">
+        <div class="stat">
+          <span class="label">Avg Carbon</span>
+          <span class="value">{{ summary.avgCarbonIntensity | number:'1.2-2' }} kgCO₂</span>
+        </div>
+        <div class="stat">
+          <span class="label">Energy Gap</span>
+          <span class="value">{{ summary.energyGap | number:'1.0-0' }} kWh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="report-icon">⚠️</div>
+      <h3>System Health</h3>
+      <div class="report-stats">
+        <div class="stat">
+          <span class="label">Active Alerts</span>
+          <span class="value">{{ summary.activeAlerts }}</span>
+        </div>
+        <div class="stat">
+          <span class="label">Status</span>
+          <span class="value status-ok">Operational</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="coming-soon">
+    <h3>📈 Advanced Analytics Coming Soon</h3>
+    <p>Historical trends, predictive insights, and custom report generation</p>
+  </div>
+</div>

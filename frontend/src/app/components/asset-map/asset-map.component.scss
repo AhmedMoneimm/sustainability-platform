@@ -1,0 +1,105 @@
+.map-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.2rem;
+  color: #f2f4ff;
+
+  header {
+    margin-bottom: 1rem;
+
+    h3 {
+      margin: 0;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.asset-node {
+  position: relative;
+  background: rgba(20, 40, 80, 0.4);
+  border-radius: 18px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+  }
+
+  .pin {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      display: block;
+      margin: 6px auto 0;
+    }
+  }
+
+  .asset-body {
+    strong {
+      display: block;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    span {
+      display: block;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .status-row {
+      margin-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.05em;
+    }
+  }
+
+  &[data-status='CRITICAL'] {
+    border-color: rgba(255, 91, 91, 0.7);
+    background: rgba(255, 91, 91, 0.12);
+  }
+
+  &[data-status='WATCH'] {
+    border-color: rgba(255, 197, 71, 0.7);
+    background: rgba(255, 197, 71, 0.08);
+  }
+
+  &[data-status='OPTIMAL'] {
+    border-color: rgba(81, 255, 196, 0.6);
+    background: rgba(81, 255, 196, 0.08);
+  }
+}
+

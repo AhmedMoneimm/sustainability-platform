@@ -1,0 +1,57 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ asset ? 'Edit Asset' : 'Add New Asset' }}</h2>
+      <button class="btn-close" (click)="onClose()">×</button>
+    </div>
+
+    <form [formGroup]="assetForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Asset Name</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Solar Panel Array A"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="region">Region</label>
+        <input
+          id="region"
+          type="text"
+          formControlName="region"
+          placeholder="North America"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="energyTarget">Energy Target (kWh)</label>
+        <input
+          id="energyTarget"
+          type="number"
+          formControlName="energyTarget"
+          placeholder="5000"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          <option value="ACTIVE">Active</option>
+          <option value="IDLE">Idle</option>
+          <option value="MAINTENANCE">Maintenance</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="onClose()">Cancel</button>
+        <button type="submit" class="btn-save" [disabled]="!assetForm.valid">
+          {{ asset ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

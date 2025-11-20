@@ -1,0 +1,88 @@
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #f5f5f5;
+
+  .label {
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .value {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .sub-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+  }
+}
+
+.accent {
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  border: none;
+}
+
+.trend-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  h3 {
+    margin: 0 0 0.75rem;
+    color: #dbe5ff;
+    font-weight: 500;
+  }
+}
+
+.trend-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.75rem;
+}
+
+.trend-step {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+
+  .trend-meter {
+    height: 70px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    margin: auto;
+    margin-top: 0.6rem;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  span {
+    width: 100%;
+    display: block;
+    background: linear-gradient(180deg, rgba(75, 108, 183, 0.9), rgba(24, 40, 72, 0.3));
+    border-radius: 12px;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.3rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+

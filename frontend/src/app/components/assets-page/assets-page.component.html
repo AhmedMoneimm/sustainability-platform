@@ -1,0 +1,89 @@
+<div class="page-container">
+  <header class="page-header">
+    <div>
+      <h1>Asset Management</h1>
+      <p class="subtitle">Monitor and manage all sustainability assets</p>
+    </div>
+    <button class="btn-primary" (click)="openAddModal()">+ Add Asset</button>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        placeholder="Search assets..." 
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+    <div class="filter-group">
+      <button 
+        [class.active]="filterStatus === 'all'"
+        (click)="filterStatus = 'all'"
+      >
+        All
+      </button>
+      <button 
+        [class.active]="filterStatus === 'ACTIVE'"
+        (click)="filterStatus = 'ACTIVE'"
+      >
+        Active
+      </button>
+      <button 
+        [class.active]="filterStatus === 'IDLE'"
+        (click)="filterStatus = 'IDLE'"
+      >
+        Idle
+      </button>
+      <button 
+        [class.active]="filterStatus === 'MAINTENANCE'"
+        (click)="filterStatus = 'MAINTENANCE'"
+      >
+        Maintenance
+      </button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading assets...</div>
+
+  <div class="assets-grid" *ngIf="!loading">
+    <div class="asset-card" *ngFor="let asset of filteredAssets">
+      <div class="asset-header">
+        <h3>{{ asset.name }}</h3>
+        <span class="status-badge" [class]="getStatusClass(asset.status)">
+          {{ asset.status }}
+        </span>
+      </div>
+      <div class="asset-details">
+        <div class="detail-row">
+          <span class="label">Region</span>
+          <span class="value">{{ asset.region }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Target</span>
+          <span class="value">{{ asset.energyTarget | number:'1.0-0' }} kWh</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Asset ID</span>
+          <span class="value">#{{ asset.id }}</span>
+        </div>
+      </div>
+      <div class="asset-actions">
+        <button class="btn-secondary" [routerLink]="['/assets', asset.id]">View Details</button>
+        <button class="btn-icon" (click)="openEditModal(asset); $event.stopPropagation()">✏️</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && filteredAssets.length === 0">
+    <p>No assets found matching your criteria</p>
+  </div>
+</div>
+
+<app-asset-modal 
+  *ngIf="showModal"
+  [asset]="selectedAsset"
+  (save)="saveAsset($any($event))"
+  (close)="closeModal()">
+</app-asset-modal>
+

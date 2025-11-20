@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(75, 108, 183, 0.8), transparent 35%),
+    linear-gradient(180deg, #050a1b, #050c1c 60%, #030611 100%);
+  color: #e7ecff;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

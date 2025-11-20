@@ -1,0 +1,135 @@
+<div class="page-container">
+  <div class="loading" *ngIf="loading">Loading asset details...</div>
+
+  <div *ngIf="!loading && !asset" class="error-state">
+    <h2>Asset Not Found</h2>
+    <p>The asset you're looking for doesn't exist.</p>
+    <button class="btn-primary" (click)="goBack()">← Back to Assets</button>
+  </div>
+
+  <div *ngIf="!loading && asset" class="details-container">
+    <div class="header-section">
+      <button class="btn-back" (click)="goBack()">← Back</button>
+      <div class="header-content">
+        <div class="title-section">
+          <h1>{{ asset.name }}</h1>
+          <span class="status-badge" [class]="getStatusClass()">{{ asset.status }}</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn-edit" (click)="openEditModal()">✏️ Edit</button>
+          <button class="btn-delete" (click)="deleteAsset()">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🏭</div>
+        <div class="info-content">
+          <span class="info-label">Asset ID</span>
+          <span class="info-value">#{{ asset.id }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🌍</div>
+        <div class="info-content">
+          <span class="info-label">Region</span>
+          <span class="info-value">{{ asset.region }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">⚡</div>
+        <div class="info-content">
+          <span class="info-label">Energy Target</span>
+          <span class="info-value">{{ asset.energyTarget | number:'1.0-0' }} kWh</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">📊</div>
+        <div class="info-content">
+          <span class="info-label">Status</span>
+          <span class="info-value">{{ asset.status }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="statistics-section">
+      <h2>Performance Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ getAverageEnergy() | number:'1.1-1' }} kWh</span>
+            <span class="stat-label">Average Energy Usage</span>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-icon">🌱</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ getAverageCarbon() | number:'1.2-2' }} kg</span>
+            <span class="stat-label">Average Carbon Intensity</span>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-icon">📈</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ telemetryHistory.length }}</span>
+            <span class="stat-label">Total Readings</span>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ ((getAverageEnergy() / asset.energyTarget) * 100) | number:'1.0-0' }}%</span>
+            <span class="stat-label">Target Achievement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-section">
+      <h2>Telemetry History</h2>
+      <div class="telemetry-table-wrapper">
+        <table class="telemetry-table" *ngIf="telemetryHistory.length > 0">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Energy Usage</th>
+              <th>Carbon Intensity</th>
+              <th>Performance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of telemetryHistory">
+              <td>{{ record.capturedAt | date:'medium' }}</td>
+              <td class="energy">{{ record.energyUsage | number:'1.1-1' }} kWh</td>
+              <td class="carbon">{{ record.carbonIntensity | number:'1.2-2' }} kgCO₂</td>
+              <td>
+                <span class="performance-badge" [class.good]="record.energyUsage <= asset.energyTarget" [class.poor]="record.energyUsage > asset.energyTarget">
+                  {{ record.energyUsage <= asset.energyTarget ? 'On Target' : 'Over Target' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-telemetry" *ngIf="telemetryHistory.length === 0">
+          <p>No telemetry data available for this asset</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-asset-modal 
+  *ngIf="showEditModal && asset"
+  [asset]="asset"
+  (save)="saveAsset($any($event))"
+  (close)="closeEditModal()">
+</app-asset-modal>
+

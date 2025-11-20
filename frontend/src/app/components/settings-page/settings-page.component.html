@@ -1,0 +1,157 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>⚙️ Settings</h1>
+    <p class="subtitle">Manage your account preferences and application settings</p>
+  </header>
+
+  <div class="settings-content">
+    <!-- Profile Settings -->
+    <section class="settings-section">
+      <h2>👤 Profile Information</h2>
+      <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" formControlName="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" formControlName="email" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" [disabled]="profileForm.invalid || savingProfile">
+            {{ savingProfile ? 'Saving...' : 'Save Profile' }}
+          </button>
+          <span class="success-message" *ngIf="profileSuccess">✓ Profile updated successfully!</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Change Password -->
+    <section class="settings-section">
+      <h2>🔒 Change Password</h2>
+      <form [formGroup]="passwordForm" (ngSubmit)="updatePassword()">
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <input id="currentPassword" type="password" formControlName="currentPassword" />
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input id="newPassword" type="password" formControlName="newPassword" />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" [disabled]="passwordForm.invalid || savingPassword">
+            {{ savingPassword ? 'Updating...' : 'Update Password' }}
+          </button>
+          <span class="success-message" *ngIf="passwordSuccess">✓ Password updated successfully!</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Notifications -->
+    <section class="settings-section">
+      <h2>🔔 Notifications</h2>
+      <div class="toggle-group">
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="notificationSettings.emailAlerts" />
+            <span class="toggle-label">Email Alerts</span>
+          </label>
+          <p class="toggle-description">Receive email notifications for critical alerts</p>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="notificationSettings.energyThreshold" />
+            <span class="toggle-label">Energy Threshold Notifications</span>
+          </label>
+          <p class="toggle-description">Get notified when energy usage exceeds targets</p>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="notificationSettings.weeklyReports" />
+            <span class="toggle-label">Weekly Summary Reports</span>
+          </label>
+          <p class="toggle-description">Receive weekly performance summaries via email</p>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="notificationSettings.systemUpdates" />
+            <span class="toggle-label">System Updates</span>
+          </label>
+          <p class="toggle-description">Stay informed about system maintenance and updates</p>
+        </div>
+      </div>
+
+      <button class="btn-secondary" (click)="saveNotifications()">Save Notification Preferences</button>
+    </section>
+
+    <!-- Appearance -->
+    <section class="settings-section">
+      <h2>🎨 Appearance</h2>
+      <div class="toggle-group">
+        <div class="toggle-item">
+          <label>
+            <span class="toggle-label">Theme</span>
+          </label>
+          <select [(ngModel)]="appearance.theme" class="theme-select">
+            <option value="dark">Dark Mode</option>
+            <option value="light">Light Mode</option>
+            <option value="auto">Auto (System)</option>
+          </select>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="appearance.compactMode" />
+            <span class="toggle-label">Compact Mode</span>
+          </label>
+          <p class="toggle-description">Reduce spacing and padding for a denser layout</p>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="appearance.showAnimations" />
+            <span class="toggle-label">Show Animations</span>
+          </label>
+          <p class="toggle-description">Enable smooth transitions and animations</p>
+        </div>
+      </div>
+
+      <button class="btn-secondary" (click)="saveAppearance()">Save Appearance Preferences</button>
+    </section>
+
+    <!-- Data & Privacy -->
+    <section class="settings-section">
+      <h2>🛡️ Data & Privacy</h2>
+      <div class="action-group">
+        <div class="action-item">
+          <div>
+            <h3>Export Your Data</h3>
+            <p>Download all your settings and preferences</p>
+          </div>
+          <button class="btn-secondary" (click)="exportData()">📥 Export</button>
+        </div>
+
+        <div class="action-item">
+          <div>
+            <h3>Clear Cache</h3>
+            <p>Remove all locally stored data</p>
+          </div>
+          <button class="btn-danger" (click)="clearCache()">🗑️ Clear Cache</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+

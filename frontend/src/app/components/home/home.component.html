@@ -1,0 +1,90 @@
+<div class="home-container">
+  <!-- Show auth prompt for non-authenticated users -->
+  <div class="auth-prompt" *ngIf="!isAuthenticated">
+    <div class="auth-prompt-card">
+      <div class="auth-prompt-icon">🔐</div>
+      <h1>Welcome to Sustainability Intelligence Platform</h1>
+      <p class="auth-prompt-text">
+        Monitor and manage your sustainability assets with real-time telemetry, 
+        alerts, and comprehensive analytics.
+      </p>
+      
+      <div class="auth-prompt-features">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <span>Real-time Energy Monitoring</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌱</span>
+          <span>Carbon Footprint Tracking</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📊</span>
+          <span>Advanced Analytics & Reports</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔔</span>
+          <span>Smart Alert System</span>
+        </div>
+      </div>
+
+      <div class="auth-prompt-actions">
+        <a routerLink="/register" class="btn-get-started">
+          Get Started - Create Account
+        </a>
+        <div class="auth-divider">
+          <span>Already have an account?</span>
+        </div>
+        <a routerLink="/login" class="btn-login-secondary">
+          Sign In
+        </a>
+      </div>
+
+      <div class="auth-prompt-footer">
+        <p>🚀 Full-Stack • Angular • Spring Boot • OAuth2 • JWT • GCP Ready</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Show dashboard for authenticated users -->
+  <div *ngIf="isAuthenticated">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Sustainability intelligence platform</p>
+        <h1>Operations command center</h1>
+      </div>
+      <div class="header-actions">
+        <span>Angular · Spring Boot · Cloud Run</span>
+        <button>Live in GCP</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="loading" *ngIf="loading">Syncing telemetry...</div>
+
+      <ng-container *ngIf="!loading">
+        <app-dashboard-overview [summary]="summary"></app-dashboard-overview>
+
+        <section class="grid-root">
+          <app-asset-map [assets]="assets"></app-asset-map>
+          <app-alert-timeline [alerts]="alerts"></app-alert-timeline>
+        </section>
+
+        <section class="telemetry-panel" *ngIf="telemetry.length">
+          <header>
+            <h3>Telemetry snapshots</h3>
+            <p>Latest energy delivery events streaming from cloud sensors.</p>
+          </header>
+          <div class="telemetry-table">
+            <div class="telemetry-row" *ngFor="let row of telemetry.slice(0, 4)">
+              <span class="name">{{ row.assetName }}</span>
+              <span>{{ row.energyUsage | number:'1.0-1' }} kWh</span>
+              <span>{{ row.carbonIntensity | number:'1.2-2' }} kgCO₂</span>
+              <span>{{ row.capturedAt | date:'shortTime' }}</span>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+    </main>
+  </div>
+</div>

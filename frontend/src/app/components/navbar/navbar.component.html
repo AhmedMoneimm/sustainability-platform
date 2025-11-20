@@ -1,0 +1,33 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">Sustainability Intel</span>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()">
+      <span>☰</span>
+    </button>
+
+    <ul class="nav-links" [class.active]="menuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">📊 Dashboard</a></li>
+      <li *ngIf="authService.isAuthenticated()"><a routerLink="/assets" routerLinkActive="active">🏭 Assets</a></li>
+      <li *ngIf="authService.isAuthenticated()"><a routerLink="/telemetry" routerLinkActive="active">📡 Telemetry</a></li>
+      <li *ngIf="authService.isAuthenticated()"><a routerLink="/alerts" routerLinkActive="active">🔔 Alerts</a></li>
+      <li *ngIf="authService.isAuthenticated()"><a routerLink="/reports" routerLinkActive="active">📈 Reports</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <ng-container *ngIf="!authService.isAuthenticated()">
+        <a routerLink="/login" class="btn-login">Login</a>
+        <a routerLink="/register" class="btn-register">Sign Up</a>
+      </ng-container>
+
+      <ng-container *ngIf="authService.isAuthenticated()">
+        <a routerLink="/settings" class="btn-settings" title="Settings">⚙️</a>
+        <span class="user-name" *ngIf="currentUser">{{ currentUser.name }}</span>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </ng-container>
+    </div>
+  </div>
+</nav>
